@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="/img/icon.png" sizes="any" />
+    <!-- يدعم كل المتصفحات القديمة -->
+    <title>الحبر الذهبي</title>
+  </head>
+  <body>
+    <div class="ball"></div>
+    <div class="ball2"></div>
+    <div class="section">
+      <!-- LEFT SIDE -->
+      <div class="left-side">
+        <div class="left"></div>
+      </div>
+      <!-- RIGHT SIDE -->
+      <div class="right-side">
+        <div class="content">
+          <img class="logo" src="img/logo.png" alt="" />
+          <span class="badge">طباعة مخصصة • Merch • مواد دعائية</span>
+          <h1>اطبع علامتك التجارية باحترافية تميزك عن المنافسين</h1>
+          <p class="lead">
+            خدمات طباعة مخصصة تساعدك على إبراز هويتك التجارية وتوصيل رسالتك
+            بلمسة احترافية
+          </p>
+
+          <ul class="features" aria-label="مزايا سريعة">
+            <li class="an1">جودة طباعة عالية الوضوح والألوان</li>
+            <li class="an2">تصاميم عصرية قابلة للتخصيص حسب هويتك</li>
+            <li class="an3">سرعة في التنفيذ والتسليم</li>
+            <li class="an4">أسعار تنافسية وحلول تناسب الشركات</li>
+          </ul>
+
+          <div class="actions" role="group" aria-label="اتخاذ إجراء">
+            <button class="button">
+              <div>
+                <div>
+                  <div>
+                    <a
+                      class="btn btn-ghost"
+                      href="mailto:sales@example.com?subject=طلب%20عرض%20سعر"
+                      >اطلب عرض سعر</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </button>
+            <button class="button">
+              <div>
+                <div>
+                  <div>
+                    <a
+                      class="btn btn-ghost"
+                      href="mailto:sales@example.com?subject=طلب%20عرض%20سعر"
+                      >اتصل الآن</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+      let tl = gsap.timeline();
+      tl.from(".logo", {
+        y: -150,
+        opacity: 0,
+        duration: 0.8,
+        ease: "bounce",
+      })
+        .from(".badge", {
+          scale: 0,
+          opacity: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+        })
+        .from("h1", {
+          x: 150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+        })
+        .from("p", {
+          x: -150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+        })
+        .from(".an1", {
+          x: -150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+        })
+        .from(".an2", {
+          x: 150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "back.out(1.7)",
+        })
+        .from(".an3", {
+          y: 150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "bounce.out",
+        })
+        .from(".an4", {
+          y: 150,
+          opacity: 0,
+          duration: 0.5,
+          ease: "bounce.out",
+        })
+        .from(".button", {
+          y: -150,
+          opacity: 0,
+          duration: 0.8,
+          ease: "bounce.out",
+          stagger: 0.2, // الأزرار تدخل واحدة واحدة
+        });
+    </script>
+    <script>
+      const images = [
+        "img/image1.jpg",
+        "img/image2.jpg",
+        "img/image3.jpg",
+        "img/image4.jpg",
+        "img/image5.jpg",
+      ];
+
+      let current = 0;
+      const leftDiv = document.querySelector(".left");
+
+      // أول صورة
+      leftDiv.style.backgroundImage = `url('${images[current]}')`;
+
+      function changeBackground() {
+        current = (current + 1) % images.length;
+        const newImage = images[current];
+
+        // نحط الصورة الجديدة على طول
+        leftDiv.style.backgroundImage = `url('${newImage}')`;
+      }
+
+      setInterval(changeBackground, 3000); // كل 5 ثواني
+    </script>
+  </body>
+</html>
